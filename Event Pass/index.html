@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventPass | Local Concert & Show Ticket Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <div class="brand">
+        <span class="logo-badge">EP</span>
+        <div>
+          <h1>EventPass</h1>
+          <p class="tagline">Live Show & Concert Ticketing System</p>
+        </div>
+      </div>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#booking-section">Book Ticket</a></li>
+          <li><a href="#attendees-section">Attendee Log</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="overview" class="section">
+      <div class="section-header">
+        <h2>Event Dashboard Overview</h2>
+        <p>Real-time capacity, ticket sales, and revenue tracking for upcoming shows.</p>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-label">Tickets Sold</span>
+          <strong id="stat-sold" class="stat-value">0</strong>
+          <small class="stat-sub">Across all active shows</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Remaining Capacity</span>
+          <strong id="stat-remaining" class="stat-value">150</strong>
+          <small class="stat-sub">Out of 150 total seats</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Checked-In Guests</span>
+          <strong id="stat-checked-in" class="stat-value">0</strong>
+          <small class="stat-sub">Verified at venue gate</small>
+        </article>
+        <article class="stat-card highlight-card">
+          <span class="stat-label">Total Revenue (UGX)</span>
+          <strong id="stat-revenue" class="stat-value">UGX 0</strong>
+          <small class="stat-sub">Net after promo discounts</small>
+        </article>
+      </div>
+    </section>
+
+    <section id="booking-section" class="section">
+      <div class="section-header">
+        <h2>Issue / Book Event Ticket</h2>
+        <p>Complete the form below. Prices calculate automatically before confirmation.</p>
+      </div>
+
+      <div class="booking-layout">
+        <form id="booking-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="attendee-name">Attendee Full Name *</label>
+              <input type="text" id="attendee-name" placeholder="e.g., Cleopatra Maria" />
+              <small class="error-msg" id="error-name"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="attendee-phone">Phone Number (Uganda) *</label>
+              <input type="tel" id="attendee-phone" placeholder="e.g., 0772123456" />
+              <small class="error-msg" id="error-phone"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="event-select">Select Show / Event *</label>
+              <select id="event-select">
+                <option value=""> Choose an Event </option>
+                <option value="Nkozi Acoustic Night">Nkozi Acoustic Night (Fri, 7:00 PM)</option>
+                <option value="Kampala Comedy Fest">Kampala Comedy Fest (Sat, 8:00 PM)</option>
+                <option value="Campus Talent Gala">Campus Talent Gala (Sun, 6:30 PM)</option>
+              </select>
+              <small class="error-msg" id="error-event"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="ticket-tier">Ticket Tier *</label>
+              <select id="ticket-tier">
+                <option value="Student" data-price="15000">Student — UGX 15,000</option>
+                <option value="Regular" data-price="30000" selected>Regular — UGX 30,000</option>
+                <option value="VIP" data-price="75000">VIP Front Row — UGX 75,000</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ticket-qty">Number of Tickets (1–10) *</label>
+              <input type="number" id="ticket-qty" min="1" max="10" value="1" />
+              <small class="error-msg" id="error-qty"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="promo-code">Promo Code (Optional)</label>
+              <input type="text" id="promo-code" placeholder="Try @Parka12 for 10% off" />
+              <small class="helper-text" id="promo-feedback"></small>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Confirm Booking</button>
+            <button type="reset" id="reset-btn" class="btn btn-secondary">Clear Form</button>
+          </div>
+          <p id="form-banner" class="form-banner" role="alert"></p>
+        </form>
+
+        <aside class="price-preview" aria-label="Live Ticket Price Summary">
+          <h3>Live Order Summary</h3>
+          <div class="summary-line">
+            <span>Unit Price:</span>
+            <strong id="preview-unit">UGX 30,000</strong>
+          </div>
+          <div class="summary-line">
+            <span>Quantity:</span>
+            <strong id="preview-qty">1</strong>
+          </div>
+          <div class="summary-line">
+            <span>Discount:</span>
+            <strong id="preview-discount">- UGX 0</strong>
+          </div>
+          <hr />
+          <div class="summary-line total-line">
+            <span>Total Payable:</span>
+            <strong id="preview-total">UGX 30,000</strong>
+          </div>
+          <p class="promo-hint">Tip: Use code <strong>@Parka12</strong> for a 10% student/early bird's discount.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="attendees-section" class="section">
+      <div class="table-header-bar">
+        <div>
+          <h2>Booked Tickets & Gate Check-In</h2>
+          <p>Search attendees, filter by tier, verify gate entry, or cancel bookings.</p>
+        </div>
+
+        <div class="table-controls">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search name, phone, or event..."
+            aria-label="Search bookings"
+          />
+          <select id="filter-tier" aria-label="Filter by ticket tier">
+            <option value="ALL">All Tiers</option>
+            <option value="Student">Student</option>
+            <option value="Regular">Regular</option>
+            <option value="VIP">VIP</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticket ID</th>
+              <th>Attendee</th>
+              <th>Event</th>
+              <th>Tier</th>
+              <th>Qty</th>
+              <th>Total (UGX)</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>EventPass Ticketing System &copy; 2026 | Web Development Technologies </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
