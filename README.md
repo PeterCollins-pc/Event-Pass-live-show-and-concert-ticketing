@@ -1,1 +1,1 @@
-Captures ticket bookings, customer details and also billing information
+Captures ticket bookings, customer details and also billing information.
